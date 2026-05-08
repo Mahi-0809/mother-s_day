@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Mother's Day | आईला शुभेच्छा 💐</title>
+  <meta name="description" content="A heartfelt Mother's Day tribute — Happy Mother's Day! आईला खूप खूप शुभेच्छा!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --rose:     #e8789a;
+      --rose-dk:  #c4566e;
+      --lavender: #b49fcc;
+      --cream:    #fff8f0;
+      --gold:     #d4a843;
+      --text:     #3d1f35;
+      --muted:    #7a5470;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── Petal rain ── */
+    .petals-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .petal {
+      position: absolute;
+      top: -60px;
+      width: 14px;
+      height: 14px;
+      border-radius: 80% 0 55% 0;
+      opacity: 0.55;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0)   rotate(0deg)   scale(1); opacity: .6; }
+      100% { transform: translateY(110vh) rotate(720deg) scale(.4); opacity: 0; }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+      background: linear-gradient(160deg, #ffe0ec 0%, #f5d9f0 40%, #ddd0f5 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(255,200,220,.45) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(180,160,210,.35) 0%, transparent 55%);
+    }
+
+    .hero-badge {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: #fff;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .45rem 1.4rem;
+      border-radius: 50px;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 4px 18px rgba(196,86,110,.35);
+      animation: floatY 3s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .hero-marathi {
+      position: relative;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #c4566e, #9b5aa8, #d4a843);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: .6rem;
+      text-shadow: none;
+      animation: shimmer 4s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%,100% { filter: brightness(1); }
+      50%      { filter: brightness(1.2); }
+    }
+
+    .hero-title {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .hero-title span {
+      color: var(--rose-dk);
+    }
+
+    .hero-sub {
+      position: relative;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--muted);
+      font-weight: 400;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-hearts {
+      position: relative;
+      font-size: 2.2rem;
+      letter-spacing: .3rem;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.18); }
+    }
+
+    /* ── Section headings ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: block;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: .6rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .section-heading::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--lavender));
+      border-radius: 2px;
+      margin-top: .6rem;
+    }
+
+    /* ── Gallery grid ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.25,.8,.25,1),
+                  box-shadow .35s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(196,86,110,.25);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(60,10,50,.65) 0%, transparent 55%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .overlay-text {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0,0,0,.5);
+    }
+
+    /* wide card — spans 2 columns on large screens */
+    .gallery-item.wide {
+      grid-column: span 2;
+    }
+    .gallery-item.wide img { height: 420px; }
+
+    /* ── Quote card ── */
+    .quote-section {
+      background: linear-gradient(135deg, #f7e8f2 0%, #ede0f8 100%);
+      border-radius: 28px;
+      padding: 3.5rem 2.5rem;
+      margin: 0 1.5rem 3rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 40px rgba(180,160,204,.25);
+      overflow: hidden;
+    }
+    .quote-section::before {
+      content: '❝';
+      position: absolute;
+      top: -10px;
+      left: 24px;
+      font-size: 8rem;
+      color: var(--lavender);
+      opacity: .18;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+    .quote-marathi {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(1.15rem, 3vw, 1.6rem);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.65;
+      margin-bottom: .8rem;
+    }
+    .quote-english {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(.95rem, 2vw, 1.15rem);
+      color: var(--muted);
+    }
+
+    /* ── Message card ── */
+    .message-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.8rem 2.2rem;
+      box-shadow: 0 6px 30px rgba(0,0,0,.07);
+      border-left: 5px solid var(--rose);
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+    .message-card p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+    .message-card .marathi-line {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--rose-dk);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .message-card p:last-child { margin-bottom: 0; }
+
+    /* ── Tags row ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .tag {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: #fff;
+      padding: .5rem 1.2rem;
+      border-radius: 50px;
+      font-size: .9rem;
+      font-weight: 500;
+      box-shadow: 0 3px 12px rgba(196,86,110,.3);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .tag:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(196,86,110,.4);
+    }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,5,30,.88);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(6px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      object-fit: contain;
+      animation: zoomIn .3s ease;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(.88); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.4rem;
+      font-size: 2.2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+      transition: transform .2s;
+    }
+    .lightbox-close:hover { transform: scale(1.2) rotate(15deg); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: linear-gradient(160deg, #f0d9eb, #e8d5f5);
+      position: relative;
+      z-index: 1;
+    }
+    footer .footer-marathi {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--rose-dk);
+      margin-bottom: .4rem;
+    }
+    footer .footer-sub {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    footer .hearts-row {
+      font-size: 1.6rem;
+      letter-spacing: .3rem;
+      margin-top: .8rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .gallery-item.wide { grid-column: span 1; }
+      .gallery-item img  { height: 260px; }
+      .gallery-item.wide img { height: 280px; }
+      .quote-section { margin: 0 .5rem 2rem; padding: 2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Petal rain -->
+<div class="petals-wrap" id="petals"></div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-badge">🌸 मातृदिन शुभेच्छा 🌸</div>
+  <h1 class="hero-marathi">आई, तू माझी सर्वस्व आहेस !</h1>
+  <div class="hero-title">Happy <span>Mother's Day!</span></div>
+  <p class="hero-sub">
+    तुझ्या प्रेमाने आणि त्यागाने माझे जीवन सुंदर बनले आहे.<br/>
+    <em>"Your love is my greatest gift."</em>
+  </p>
+  <div class="hero-hearts">💐 🌸 💜 🌸 💐</div>
+</section>
+
+<!-- ══════════ QUOTE ══════════ -->
+<div class="quote-section">
+  <p class="quote-marathi">
+    "आईचे प्रेम हे जगातील सर्वात पवित्र आणि निःस्वार्थ प्रेम आहे."
+  </p>
+  <p class="quote-english">
+    "A mother's love is the most sacred and selfless love in the world."
+  </p>
+</div>
+
+<!-- ══════════ GALLERY ══════════ -->
+<main class="section" id="gallery">
+  <span class="section-label">आमच्या आठवणी • Our Memories</span>
+  <h2 class="section-heading">Our Beautiful Moments Together 💜</h2>
+
+  <div class="gallery" id="photoGrid">
+
+    <div class="gallery-item wide" onclick="openLb('images/photo_6334318915080622211_y.jpg')">
+      <img src="images/photo_6334318915080622211_y.jpg" alt="आई — माझी सुपरहिरो" loading="lazy" />
+      <div class="overlay"><span class="overlay-text">माझी सुंदर आई 🌸</span></div>
+    </div>
+
+    <div class="gallery-item" onclick="openLb('images/photo_6334318915080622217_y.jpg')">
+      <img src="images/photo_6334318915080622217_y.jpg" alt="आई — सुंदर साडीत" loading="lazy" />
+      <div class="overlay"><span class="overlay-text">अप्रतिम, सुंदर आई 💜</span></div>
+    </div>
+
+    <div class="gallery-item" onclick="openLb('images/photo_6334318915080622213_y.jpg')">
+      <img src="images/photo_6334318915080622213_y.jpg" alt="आई आणि मी — एकत्र" loading="lazy" />
+      <div class="overlay"><span class="overlay-text">आई आणि मी — अतूट बंध 🤍</span></div>
+    </div>
+
+    <div class="gallery-item" onclick="openLb('images/photo_6334318915080622215_y.jpg')">
+      <img src="images/photo_6334318915080622215_y.jpg" alt="एक गोड क्षण" loading="lazy" />
+      <div class="overlay"><span class="overlay-text">प्रत्येक क्षण खास आहे 💕</span></div>
+    </div>
+
+    <div class="gallery-item" onclick="openLb('images/photo_6334318915080622216_y.jpg')">
+      <img src="images/photo_6334318915080622216_y.jpg" alt="निसर्गाच्या सानिध्यात" loading="lazy" />
+      <div class="overlay"><span class="overlay-text">तुझ्यासोबत प्रत्येक जागा सुंदर 🌿</span></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ══════════ MESSAGE ══════════ -->
+<section class="section" style="padding-top:0">
+  <span class="section-label">माझ्या मनातील भावना • From My Heart</span>
+  <h2 class="section-heading">A Note for You, Aai 💌</h2>
+
+  <div class="message-card">
+    <p class="marathi-line">प्रिय आई,</p>
+    <p>
+      You are the warmth of every morning, the comfort of every night, and the strength behind everything I am.
+      No words can truly capture how grateful I am to have you as my mother.
+    </p>
+    <p class="marathi-line">
+      तू माझी प्रेरणा आहेस, माझी शक्ती आहेस. तुझ्याशिवाय माझे जीवन अपूर्ण आहे.
+    </p>
+    <p>
+      Thank you for every sacrifice you made silently, every prayer you said for me, and every smile you gave me even on your hardest days.
+    </p>
+    <p class="marathi-line">
+      आई, तू जग जिंकलेस — आमच्या हृदयात! 🏆 तुला खूप खूप प्रेम आणि शुभेच्छा! 💐
+    </p>
+  </div>
+
+  <div class="tags">
+    <span class="tag">🌸 आई</span>
+    <span class="tag">💜 मातृदिन</span>
+    <span class="tag">❤️ प्रेम</span>
+    <span class="tag">🙏 कृतज्ञता</span>
+    <span class="tag">✨ माझी सुपरहिरो</span>
+    <span class="tag">💐 Happy Mother's Day</span>
+    <span class="tag">🌺 आशीर्वाद</span>
+    <span class="tag">🏡 घर-आपुलकी</span>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p class="footer-marathi">आईला खूप खूप शुभेच्छा! 🌸</p>
+  <p class="footer-sub">Happy Mother's Day — with all my love, always and forever.</p>
+  <div class="hearts-row">💜 💐 🌸 💐 💜</div>
+</footer>
+
+<!-- ══════════ LIGHTBOX ══════════ -->
+<div class="lightbox" id="lightbox" onclick="closeLb(event)">
+  <button class="lightbox-close" onclick="closeLb()" aria-label="Close">✕</button>
+  <img id="lbImg" src="" alt="Photo" />
+</div>
+
+<script>
+  /* ── Petal rain ── */
+  const colors = ['#f9a8c0','#deb8f5','#ffd6e7','#c9b4f5','#f5cce0','#e8a0cc'];
+  const wrap = document.getElementById('petals');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = Math.random() * 12 + 7;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*8+6}s;
+      animation-delay:${Math.random()*10}s;
+      border-radius: ${Math.random()>0.5 ? '80% 0 55% 0' : '0 80% 0 55%'};
+    `;
+    wrap.appendChild(p);
+  }
+
+  /* ── Lightbox ── */
+  function openLb(src) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb(e) {
+    if (!e || e.target !== document.getElementById('lbImg')) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
